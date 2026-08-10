@@ -27,7 +27,7 @@ Apple applications communicate with **Saturn-Control**. They do not connect dire
 | **Saturn One** | Apple-native private AI workspace for iPhone, iPad, and Mac | Shell, shared design, and acceptance testing are in active development; secure networked workflows are not yet publicly available |
 | **NutriSelf** | Standalone, local-first nutrition application | Stabilization, clean architecture, and the first meal-to-assistant workflow are in development |
 | **Saturn Container** | Multiplatform remote operator for managed agent containers | Remote-only Saturn-Control client with deterministic development scenarios; it is not a local CLI frontend |
-| **Saturn-Control** | Identity, policy, desired-state, operation, and audit authority | Contracts and required CI are established; deterministic fake-Control and staging behavior are being developed test-first |
+| **Saturn-Control** | Identity, policy, desired-state, operation, and audit authority | Public contracts and required self-hosted Apple CI (resolve, build, test, OpenAPI, hygiene) are green on `main`; deterministic fake-Control and staging behavior remain test-first work in progress |
 | **Saturn-Node** | Workload-authenticated private inference service | Secure composition, credential verification, transport, and MLX integration are under development; it is not a public service |
 | **Saturn Apple Platform** | Shared Swift 6 foundation for Apple applications | Initial design foundation is adopted; shared testing, application-core, transport, and authentication mechanics are maturing from real consumer needs |
 | **saturn-mlx-mesh** | In-process MLX inference library loaded by Saturn-Node | A narrow Node adapter and repeatable Apple Silicon hardware acceptance path are being developed |
