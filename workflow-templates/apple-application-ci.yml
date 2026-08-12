@@ -1,0 +1,33 @@
+name: Apple Application CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [$default-branch]
+  push:
+    branches: [$default-branch]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-application-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    uses: EvoCortexAI/ci-platform/.github/workflows/apple-application-ci.yml@270a45d911088d88f9dc5f0b574bb73e74f78670
+    with:
+      # Replace these product-specific values when adopting the template.
+      project: YourApp.xcodeproj
+      scheme: YourApp
+      unit-test-target: YourAppTests
+      test-plan: YourApp
+      log-name: your-app
+      check-name: Apple Multiplatform
+      app-client-id: ${{ vars.EVOCORTEX_APPLE_CI_APP_CLIENT_ID }}
+      private-package-repository: saturn-apple-platform
+      # Set this to the reviewed 40-character saturn-apple-platform revision.
+      expected-private-package-revision: 0000000000000000000000000000000000000000
+    secrets:
+      app-private-key: ${{ secrets.EVOCORTEX_APPLE_CI_APP_PRIVATE_KEY }}
