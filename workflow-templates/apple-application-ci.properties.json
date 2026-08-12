@@ -1,0 +1,8 @@
+{
+  "name": "EvoCortexAI Apple Application CI",
+  "description": "Bootstrap an EvoCortexAI macOS, iOS, and iPadOS application onto the centralized ci-platform reusable workflow.",
+  "iconName": "octicon device-mobile",
+  "categories": [
+    "Swift"
+  ]
+}
