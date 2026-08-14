@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   apple:
-    uses: EvoCortexAI/ci-platform/.github/workflows/apple-application-ci.yml@d792cb9119c8d5158c583d28832b7ce817f55dd2
+    uses: EvoCortexAI/ci-platform/.github/workflows/apple-application-ci.yml@ac0c2ff2b8a45c5c58e20701a16208d9ade9d901
     with:
       # Replace these product-specific values when adopting the template.
       project: YourApp.xcodeproj
@@ -28,13 +28,8 @@ jobs:
       app-client-id: ${{ vars.EVOCORTEX_APPLE_CI_APP_CLIENT_ID }}
       private-package-repository: saturn-apple-platform
 
-      # Normal contract after an approved Saturn Apple Platform release exists:
-      # set this to the reviewed semantic release line, for example 0.1.0.
-      # Leave empty while using the temporary revision bridge below.
-      minimum-private-package-version: ""
-
-      # Temporary pre-release/migration bridge only. Remove this value when
-      # minimum-private-package-version becomes the active dependency contract.
-      expected-private-package-revision: 0000000000000000000000000000000000000000
+      # Normal released contract. Before 1.0, consumers stay on the approved
+      # next-minor compatibility line and commit Package.resolved.
+      minimum-private-package-version: "0.1.0"
     secrets:
       app-private-key: ${{ secrets.EVOCORTEX_APPLE_CI_APP_PRIVATE_KEY }}
