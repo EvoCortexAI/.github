@@ -6,9 +6,11 @@ The organization page is rendered from [`profile/README.md`](profile/README.md).
 
 ## Organization CI entrypoint
 
-This root `.github` repository provides organization-level workflow discovery and bootstrap templates only. Reusable CI implementation, runner trust policy, bounded diagnostics, private-package authentication, and validation logic remain centralized in the private `EvoCortexAI/ci-platform` repository.
+This root `.github` repository provides organization-level workflow discovery and bootstrap templates only. Reusable CI implementation, runner trust policy, bounded diagnostics, private-package authentication, provenance verification, and validation logic remain centralized in the private `EvoCortexAI/ci-platform` repository.
 
-Apple application repositories should use the organization workflow template under `workflow-templates/` and pin the reusable `ci-platform` workflow to a reviewed 40-character merge commit. Product repositories retain only their project-specific inputs such as Xcode project, scheme, test target, test plan, package revision, and optional launch-smoke identifiers.
+Apple application repositories should use the organization workflow template under `workflow-templates/` and pin the reusable `ci-platform` workflow to a reviewed 40-character merge commit. Product repositories retain only their project-specific inputs such as Xcode project, scheme, test target, test plan, package dependency policy, and optional launch-smoke identifiers.
+
+For Saturn Apple Platform dependencies, the normal consumer contract is a semantic-version line plus a committed `Package.resolved`. CI verifies the compatible resolved version, exact resolved commit SHA, approved repository origin, and release-tag provenance. The raw-revision input remains available only as a temporary pre-release or migration bridge. Branch-based package requirements are not part of the approved contract.
 
 Do not copy reusable CI implementation into this repository or into individual product repositories. One CI policy implementation is maintained in `ci-platform`; `.github` is the organization bootstrap layer.
 
@@ -21,6 +23,12 @@ This repository is intentionally limited to company presentation and community-f
 - Performance, privacy, security, availability, and model-capability claims require reviewable evidence.
 - Private infrastructure details, credentials, internal endpoints, customer data, and security-sensitive implementation details do not belong here.
 - Most product implementation repositories remain private while release and security qualification is in progress.
+
+## License scope
+
+The MIT `LICENSE` in this repository applies only to EvoCortexAI-owned material contained in this public `.github` repository.
+
+It does **not** grant rights to source code, documentation, assets, models, schemas, protocols, or other material contained in any other EvoCortexAI repository. Each repository is governed by its own `LICENSE` and applicable written agreements. Private implementation repositories may use the EvoCortexAI proprietary license and should not be assumed to inherit this repository's MIT terms.
 
 ## Official links
 

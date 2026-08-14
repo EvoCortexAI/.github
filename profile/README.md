@@ -57,6 +57,10 @@ All current products are in active development and are not yet generally availab
 
 We welcome conversations with aligned design partners, Apple-platform engineers, and investors interested in user-owned, local-first AI infrastructure.
 
+## Source and licensing
+
+The public `EvoCortexAI/.github` repository is MIT-licensed for the material contained in that repository only. That license does not extend to other EvoCortexAI repositories. Private implementation repositories are governed by their own license terms and may use the EvoCortexAI proprietary license.
+
 ## Links
 
 - [Official website](https://evocortex.ai)
