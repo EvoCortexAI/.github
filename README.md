@@ -10,7 +10,7 @@ This root `.github` repository provides organization-level workflow discovery an
 
 Apple application repositories should use the organization workflow template under `workflow-templates/` and pin the reusable `ci-platform` workflow to a reviewed 40-character merge commit. Product repositories retain only their project-specific inputs such as Xcode project, scheme, test target, test plan, package dependency policy, and optional launch-smoke identifiers.
 
-For Saturn Apple Platform dependencies, the normal consumer contract is a semantic-version line plus a committed `Package.resolved`. CI verifies the compatible resolved version, exact resolved commit SHA, approved repository origin, and release-tag provenance. The raw-revision input remains available only as a temporary pre-release or migration bridge. Branch-based package requirements are not part of the approved contract.
+For Saturn Apple Platform dependencies, the normal consumer contract is the released pre-1.0 `0.1.x` semantic line beginning at `0.1.0` plus a committed `Package.resolved`. CI verifies the compatible resolved version, exact resolved commit SHA, approved repository origin, and release-tag provenance. Raw-revision mode is reserved for an explicitly approved temporary recovery, investigation, or migration path; it is not the organization bootstrap default. Branch-based package requirements are not part of the approved contract.
 
 Do not copy reusable CI implementation into this repository or into individual product repositories. One CI policy implementation is maintained in `ci-platform`; `.github` is the organization bootstrap layer.
 
