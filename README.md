@@ -2,6 +2,8 @@
 
 This public repository contains the GitHub organization profile and shared public-facing metadata for **EvoCortexAI S.L.**
 
+**Current development license:** Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
 The organization page is rendered from [`profile/README.md`](profile/README.md).
 
 ## Organization CI entrypoint
@@ -26,9 +28,13 @@ This repository is intentionally limited to company presentation and community-f
 
 ## License scope
 
-The MIT `LICENSE` in this repository applies only to EvoCortexAI-owned material contained in this public `.github` repository.
+Current first-party materials in this public `.github` repository are offered under the Apache License, Version 2.0. See `LICENSE` and `NOTICE`.
 
-It does **not** grant rights to source code, documentation, assets, models, schemas, protocols, or other material contained in any other EvoCortexAI repository. Each repository is governed by its own `LICENSE` and applicable written agreements. Private implementation repositories may use the EvoCortexAI proprietary license and should not be assumed to inherit this repository's MIT terms.
+This license applies only to EvoCortexAI-owned material contained in this repository. It does **not** grant rights to source code, documentation, assets, models, schemas, protocols, or other material contained in any other EvoCortexAI repository. Each repository is governed by its own `LICENSE` and applicable written agreements.
+
+Prior snapshots of this repository that shipped under MIT remain under the terms present at those commits. This change does not rewrite Git history.
+
+Trademarks, including EvoCortexAI, Saturn, NutriSelf, and EvoIntelligenceFabric, are not licensed except as required for reasonable attribution.
 
 ## Official links
 
