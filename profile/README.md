@@ -59,7 +59,7 @@ We welcome conversations with aligned design partners, Apple-platform engineers,
 
 ## Source and licensing
 
-The public `EvoCortexAI/.github` repository is MIT-licensed for the material contained in that repository only. That license does not extend to other EvoCortexAI repositories. Private implementation repositories are governed by their own license terms and may use the EvoCortexAI proprietary license.
+The public `EvoCortexAI/.github` repository is licensed under Apache License 2.0 for the material contained in that repository only. See `LICENSE` and `NOTICE`. That license does not extend to other EvoCortexAI repositories. Each repository is governed by its own license terms.
 
 ## Links
 
