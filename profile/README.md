@@ -1,75 +1,48 @@
 # EvoCortexAI
 
-**Private, Apple-native intelligence for user-owned hardware.**
+**We are building Anubis OS, an open-source smartphone operating system that works from what you intend to do.**
 
-EvoCortexAI S.L. is building software that keeps people in control of where AI runs, what it can access, and which actions it may take. Our work combines Apple-native applications, a private control plane, managed agent workloads, and Apple Silicon inference.
+You describe an intention. Anubis OS assembles the interface for it, selects where the work runs, and performs the task only with your authorization. The goal is to do all of this on the phone, including AI inference.
 
-We are an early-stage company. Most implementation repositories remain private while we complete security boundaries, deterministic testing, contract validation, and release qualification. Nothing on this page should be read as a claim of public product availability.
+> **Early development.** Anubis OS cannot be installed on a phone yet. The source repository is still private and its license has not been chosen. We plan to link the code here when it is published.
 
-## The Saturn architecture
+## How it is meant to work
 
-```text
-Saturn One / Saturn Container
-        -> Saturn-Control
-        -> managed agent container
-        -> Saturn-Node
-        -> saturn-mlx-mesh / MLX
-```
+1. You state what you want to do.
+2. A local AI model proposes a plan, the permissions it needs and an interface.
+3. You see what will happen, and authorize, change or reject it.
+4. The system grants only the permissions you authorized.
+5. The task runs in an isolated environment, and the result returns to the interface.
 
-Apple applications communicate with **Saturn-Control**. They do not connect directly to Container Runners, managed workloads, or inference nodes, and they never receive workload compute credentials.
+The model can request a permission but cannot grant one.
 
-**NutriSelf** follows a separate default path: its first MVP is standalone and local-first, with deterministic nutrition, local persistence, and bounded on-device intelligence. Managed Saturn execution is optional future work, not a startup dependency.
+## What it is built on
 
-## What we are building
-
-| Product or layer | Role | Current state |
+| Layer | Choice | Current state |
 |---|---|---|
-| **Saturn One** | Apple-native private AI workspace for iPhone, iPad, and Mac | Shell, shared design, and acceptance testing are in active development; secure networked workflows are not yet publicly available |
-| **NutriSelf** | Standalone, local-first nutrition application | Stabilization, clean architecture, and the first meal-to-assistant workflow are in development |
-| **Saturn Container** | Multiplatform remote operator for managed agent containers | Remote-only Saturn-Control client with deterministic development scenarios; it is not a local CLI frontend |
-| **Saturn-Control** | Identity, policy, desired-state, operation, and audit authority | Public contracts and required self-hosted Apple CI (resolve, build, test, OpenAPI, hygiene) are green on `main`; deterministic fake-Control and staging behavior remain test-first work in progress |
-| **Saturn-Node** | Workload-authenticated private inference service | Secure composition, credential verification, transport, and MLX integration are under development; it is not a public service |
-| **Saturn Apple Platform** | Shared Swift 6 foundation for Apple applications | Initial design foundation is adopted; shared testing, application-core, transport, and authentication mechanics are maturing from real consumer needs |
-| **saturn-mlx-mesh** | In-process MLX inference library loaded by Saturn-Node | A narrow Node adapter and repeatable Apple Silicon hardware acceptance path are being developed |
+| Base system | Darwin, with Apple's open-source [XNU](https://github.com/apple-oss-distributions/xnu) kernel | Sources imported. The kernel has not been built or booted |
+| Interface | [A2UI](https://a2ui.org/), a Google protocol in which an AI model describes an interface as data | Our own renderer, written in Rust, draws example screens on a development computer |
+| AI inference | Small language models running on the phone | Runtime and models not chosen |
+| Isolation and permissions | Separate environments and specific, limited permissions | In design |
 
-The long-term architectural name for this coordinated stack is **EvoIntelligenceFabric**: clients, control, managed execution, and local inference operating as one governed system rather than a collection of disconnected applications.
+Anubis OS targets ARM64 smartphones. Retail iPhones accept only kernels authorized by Apple, so there is currently no route to run it natively on them.
 
-## Current company focus
+## Principles
 
-1. Qualify the standalone NutriSelf MVP without mandatory accounts or unexpected network activity.
-2. Complete Saturn One shell acceptance, then one honest Local Chat path through deterministic fake Control and controlled staging.
-3. Deliver one secure, bounded, cancellable Saturn-Node inference path backed by `saturn-mlx-mesh` and MLX.
-4. Keep the Apple applications coherent through a shared Swift 6 platform while preserving distinct product domains and navigation.
-5. Require reviewable evidence before publishing claims about availability, performance, privacy, security, or model capability.
+- **Intent first.** You state a goal, and the interface is assembled for that goal.
+- **Human authority.** The system proposes and you authorize.
+- **Local first.** Core functions should work offline, without depending on a cloud model.
+- **Isolation by default.** Work should run in the least privileged environment that can complete it.
+- **Evidence before claims.** We separate what works today from what is planned.
 
-## Engineering principles
+## Contact
 
-- **Local-first, not local-only** — use on-device or user-operated infrastructure by default; make external execution explicit.
-- **Human authority** — sensitive actions remain visible, bounded, interruptible, and subject to approval where required.
-- **Truthful execution disclosure** — distinguish local, private-node, simulated, unavailable, and planned states.
-- **Least privilege** — separate client, control, workload, inference, source-read, release, and deployment identities.
-- **Evidence before claims** — tests, contracts, security reviews, and reproducible measurements precede public statements.
-- **Apple-native engineering** — Swift 6, SwiftUI, Apple platform frameworks, Apple Silicon, and MLX where they provide a real product advantage.
+We welcome conversations with operating system, Rust and on-device AI engineers, and with investors.
 
-## Status and availability
+- Email: [ceo@evocortex.ai](mailto:ceo@evocortex.ai)
+- Website: [evocortex.ai](https://evocortex.ai)
+- [Report a security vulnerability](https://evocortex.ai/security/)
 
-All current products are in active development and are not yet generally available. Most source repositories are private while the company completes product qualification and protects security-sensitive implementation work.
+EvoCortexAI S.L., Barcelona, Spain
 
-We welcome conversations with aligned design partners, Apple-platform engineers, and investors interested in user-owned, local-first AI infrastructure.
-
-## Source and licensing
-
-The public `EvoCortexAI/.github` repository is licensed under Apache License 2.0 for the material contained in that repository only. See `LICENSE` and `NOTICE`. That license does not extend to other EvoCortexAI repositories. Each repository is governed by its own license terms.
-
-## Links
-
-- [Official website](https://evocortex.ai)
-- [Platform overview](https://evocortex.ai/platform/)
-- [Ethical position](https://evocortex.ai/ethics/)
-- [Security and vulnerability reporting](https://evocortex.ai/security/)
-- Contact: [ceo@evocortex.ai](mailto:ceo@evocortex.ai)
-- **EvoCortexAI S.L. — Barcelona, Spain**
-
----
-
-*Building private intelligence that remains accountable to the people who use it.*
+Anubis OS is an independent project and is not affiliated with Apple or Google.

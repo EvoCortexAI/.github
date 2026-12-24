@@ -6,15 +6,9 @@ This public repository contains the GitHub organization profile and shared publi
 
 The organization page is rendered from [`profile/README.md`](profile/README.md).
 
-## Organization CI entrypoint
+## Current focus
 
-This root `.github` repository provides organization-level workflow discovery and bootstrap templates only. Reusable CI implementation, runner trust policy, bounded diagnostics, private-package authentication, provenance verification, and validation logic remain centralized in the private `EvoCortexAI/ci-platform` repository.
-
-Apple application repositories should use the organization workflow template under `workflow-templates/` and pin the reusable `ci-platform` workflow to a reviewed 40-character merge commit. Product repositories retain only their project-specific inputs such as Xcode project, scheme, test target, test plan, package dependency policy, and optional launch-smoke identifiers.
-
-For Saturn Apple Platform dependencies, the normal consumer contract is the released pre-1.0 `0.1.x` semantic line beginning at `0.1.0` plus a committed `Package.resolved`. CI verifies the compatible resolved version, exact resolved commit SHA, approved repository origin, and release-tag provenance. Raw-revision mode is reserved for an explicitly approved temporary recovery, investigation, or migration path; it is not the organization bootstrap default. Branch-based package requirements are not part of the approved contract.
-
-Do not copy reusable CI implementation into this repository or into individual product repositories. One CI policy implementation is maintained in `ci-platform`; `.github` is the organization bootstrap layer.
+EvoCortexAI is developing **Anubis OS**, an open-source smartphone operating system. Its source repository is still private and its license has not been chosen. Update the profile when either changes.
 
 ## Public information policy
 
@@ -24,7 +18,7 @@ This repository is intentionally limited to company presentation and community-f
 - Planned, simulated, staging, and operational capabilities must be distinguished clearly.
 - Performance, privacy, security, availability, and model-capability claims require reviewable evidence.
 - Private infrastructure details, credentials, internal endpoints, customer data, and security-sensitive implementation details do not belong here.
-- Most product implementation repositories remain private while release and security qualification is in progress.
+- Do not link to a private repository from the profile, because visitors cannot open it.
 
 ## License scope
 
@@ -39,7 +33,6 @@ Trademarks, including EvoCortexAI, Saturn, NutriSelf, and EvoIntelligenceFabric,
 ## Official links
 
 - Website: [evocortex.ai](https://evocortex.ai)
-- Platform: [evocortex.ai/platform](https://evocortex.ai/platform/)
 - Ethics: [evocortex.ai/ethics](https://evocortex.ai/ethics/)
 - Security: [evocortex.ai/security](https://evocortex.ai/security/)
 - Contact: [ceo@evocortex.ai](mailto:ceo@evocortex.ai)

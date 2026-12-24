@@ -1,8 +1,0 @@
-{
-  "name": "EvoCortexAI Apple Application CI",
-  "description": "Bootstrap an EvoCortexAI macOS, iOS, and iPadOS application onto centralized ci-platform CI with semantic private-package provenance verification.",
-  "iconName": "octicon device-mobile",
-  "categories": [
-    "Swift"
-  ]
-}
